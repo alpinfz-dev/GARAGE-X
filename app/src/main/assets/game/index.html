@@ -2,18 +2,52 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
   <meta name="theme-color" content="#080d12">
   <title>GARAGE X</title>
   <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Critical Android WebView layout: intentionally kept inline. */
+    html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#080d12}
+    #scene{position:fixed!important;inset:0!important;z-index:0!important;overflow:hidden}
+    #scene canvas{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;z-index:0!important}
+    .vignette{position:fixed!important;inset:0!important;z-index:2!important;pointer-events:none!important}
+    .topbar,.left-panel,.right-panel,footer,#toast{position:fixed!important;display:block!important;visibility:visible!important;opacity:1!important;z-index:20!important}
+    .topbar{top:0!important;left:0!important;right:0!important;height:58px!important}
+    .left-panel{top:82px!important;left:22px!important;width:clamp(170px,25vw,230px)!important}
+    .right-panel{top:88px!important;right:22px!important;width:clamp(165px,22vw,195px)!important}
+    footer{left:0!important;right:0!important;bottom:0!important;height:32px!important}
+    #toast{z-index:30!important}
+    .nav,.primary{position:relative!important;z-index:21!important;pointer-events:auto!important}
+    @media(max-height:420px){
+      .topbar{height:48px!important;padding-top:7px!important;padding-bottom:7px!important}
+      .left-panel{top:65px!important}
+      .right-panel{top:69px!important;padding:11px!important}
+      .left-panel h1{font-size:37px!important;margin:7px 0!important}
+      .left-panel p{margin:6px 0 10px!important}
+      .stat{padding:5px 0!important}
+      .divider{margin:9px 0!important}
+      .nav{padding:8px 6px!important}
+      .hint{margin-top:10px!important}
+      .right-panel p{margin-bottom:10px!important}
+      .meter{margin:10px 0!important}
+      .primary{margin-top:8px!important;padding:9px!important}
+      footer{height:25px!important}
+    }
+  </style>
 </head>
 <body>
   <div id="scene"></div>
   <div class="vignette"></div>
+
   <header class="topbar">
-    <div class="brand"><span class="mark">GX</span><div><b>GARAGE X</b><small>MECHANIC SIMULATOR</small></div></div>
+    <div class="brand">
+      <span class="mark">GX</span>
+      <div><b>GARAGE X</b><small>MECHANIC SIMULATOR</small></div>
+    </div>
     <div class="status"><span class="live"></span> WORKSHOP ONLINE <span class="version">EARLY ACCESS · 0.1</span></div>
   </header>
+
   <aside class="left-panel">
     <div class="eyebrow">YOUR WORKSHOP</div>
     <h1>MAIN<br><em>GARAGE</em></h1>
@@ -26,16 +60,29 @@
     <button class="nav" data-mode="engine"><i>03</i> ENGINE VIEW <span>›</span></button>
     <div class="hint">DRAG TO ROTATE<br>PINCH TO ZOOM</div>
   </aside>
+
   <section class="right-panel">
     <div class="eyebrow">CURRENT PROJECT</div>
     <h2 id="project-title">ENGINE BLOCK</h2>
     <p id="project-subtitle">Single cylinder · 4 stroke</p>
-    <div class="meter"><div><span>CONDITION</span><b>100%</b></div><div class="track"><span></span></div></div>
-    <div class="meter"><div><span>ASSEMBLY</span><b id="assembly-value">0%</b></div><div class="track"><span id="assembly-bar"></span></div></div>
+    <div class="meter">
+      <div><span>CONDITION</span><b>100%</b></div>
+      <div class="track"><span></span></div>
+    </div>
+    <div class="meter">
+      <div><span>ASSEMBLY</span><b id="assembly-value">0%</b></div>
+      <div class="track"><span id="assembly-bar"></span></div>
+    </div>
     <button id="inspect" class="primary">INSPECT ENGINE <span>↗</span></button>
   </section>
-  <footer><span>GARAGE X <b>3D SIMULATION</b></span><span id="scene-label">SCENE 01 / MAIN GARAGE</span><span>TOUCH CONTROL ENABLED</span></footer>
+
+  <footer>
+    <span>GARAGE X <b>3D SIMULATION</b></span>
+    <span id="scene-label">SCENE 01 / MAIN GARAGE</span>
+    <span>TOUCH CONTROL ENABLED</span>
+  </footer>
   <div id="toast" class="toast">3D WORKSHOP READY</div>
+
   <script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js"></script>
   <script src="js/garage.js"></script>
   <script src="js/engine.js"></script>
