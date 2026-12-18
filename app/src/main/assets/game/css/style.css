@@ -244,3 +244,86 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
     display: none !important;
   }
 }
+
+
+/* MOTOR SELECTOR */
+.select-bike-button{
+  position:fixed;z-index:25;top:13px;right:18px;
+  padding:9px 13px;border:1px solid var(--accent);
+  background:rgba(8,15,19,.92);color:var(--accent);
+  font:700 11px Rajdhani,Arial,sans-serif;letter-spacing:1.2px;
+}
+.status{padding-right:125px}
+.motor-spec-summary{display:grid;gap:6px;margin:9px 0 12px}
+.motor-spec-summary span{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:9px;letter-spacing:.8px}
+.motor-spec-summary b{color:var(--text);font-size:10px;text-align:right}
+.bike-modal{
+  display:none;position:fixed;inset:0;z-index:60;
+  align-items:center;justify-content:center;padding:12px;
+  background:rgba(2,6,9,.88);backdrop-filter:blur(8px);
+  touch-action:pan-y;
+}
+.bike-modal.open{display:flex}
+.bike-modal-panel{
+  width:min(100%,1040px);max-height:calc(100% - 8px);
+  overflow-y:auto;overscroll-behavior:contain;
+  padding:18px;background:rgba(9,17,23,.98);
+  border:1px solid rgba(197,243,106,.35);
+  box-shadow:0 20px 70px rgba(0,0,0,.5);
+  touch-action:pan-y;
+}
+.bike-modal-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.bike-modal-header h2{font:800 30px 'Barlow Condensed',Arial,sans-serif;letter-spacing:1.5px;margin:4px 0}
+.bike-modal-header p{margin:0;color:var(--muted);font-size:12px}
+.modal-close{
+  flex:0 0 36px;width:36px;height:36px;border:1px solid var(--line);
+  background:#152126;color:var(--text);font-size:25px;line-height:1;
+}
+.bike-category-row{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}
+.bike-filter{
+  border:1px solid var(--line);background:#101a1f;color:#aab8b5;
+  padding:7px 12px;font:700 10px Rajdhani,Arial,sans-serif;letter-spacing:1px;
+}
+.bike-filter.active{border-color:var(--accent);color:var(--accent);background:rgba(197,243,106,.1)}
+.bike-selector-content{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(230px,.85fr);gap:14px}
+.bike-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-content:start}
+.bike-option{
+  min-width:0;text-align:left;padding:11px;border:1px solid var(--line);
+  background:linear-gradient(135deg,rgba(31,46,49,.92),rgba(10,17,22,.95));
+  color:var(--text);font-family:Rajdhani,Arial,sans-serif;
+}
+.bike-option.selected{border-color:var(--accent);box-shadow:inset 3px 0 var(--accent)}
+.bike-option strong{display:block;font:700 17px 'Barlow Condensed',Arial,sans-serif;letter-spacing:.5px}
+.bike-option span{display:block;margin-top:3px;color:var(--muted);font-size:10px;letter-spacing:.7px}
+.bike-option em{display:inline-block;margin-top:7px;color:var(--accent);font-style:normal;font-size:9px;letter-spacing:1px}
+.bike-detail{padding:14px;border:1px solid var(--line);background:rgba(18,29,34,.9)}
+.bike-detail h3{font:800 24px 'Barlow Condensed',Arial,sans-serif;margin:7px 0 2px}
+.bike-detail-type{color:var(--accent);font-size:10px;letter-spacing:1.2px;margin-bottom:12px}
+.bike-detail-specs{display:grid;gap:0}
+.bike-spec-row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:11px}
+.bike-spec-row span{color:var(--muted)}
+.bike-spec-row b{text-align:right;color:var(--text)}
+.bike-detail .primary{margin-top:14px}
+.bike-modal-note{margin-top:12px;color:#7f9093;font-size:9px;letter-spacing:.3px}
+@media(max-width:700px){
+  .select-bike-button{top:12px;right:10px;padding:7px 9px;font-size:9px}
+  .status{padding-right:105px}
+  .bike-modal{padding:6px}
+  .bike-modal-panel{padding:12px}
+  .bike-modal-header h2{font-size:25px}
+  .bike-selector-content{grid-template-columns:1fr}
+  .bike-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bike-detail{padding:11px}
+}
+@media(max-height:500px){
+  .bike-modal-panel{padding:10px}
+  .bike-modal-header h2{font-size:23px}
+  .bike-category-row{margin:9px 0}
+  .bike-option{padding:7px}
+  .bike-option strong{font-size:14px}
+  .bike-detail{padding:9px}
+  .bike-detail h3{font-size:20px}
+  .bike-spec-row{padding:4px 0}
+  .bike-detail .primary{margin-top:8px;padding:8px}
+  .bike-modal-note{margin-top:7px}
+}
