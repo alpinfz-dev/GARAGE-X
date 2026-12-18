@@ -204,12 +204,12 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
     align-self: center !important;
     margin: 0 !important;
   }
-  .left-panel > .stat:nth-of-type(4) {
+  .left-panel > .stat:nth-of-type(2) {
     grid-row: 4 !important;
     min-height: 0 !important;
     padding: 3px 0 !important;
   }
-  .left-panel > .stat:nth-of-type(5) {
+  .left-panel > .stat:nth-of-type(3) {
     grid-row: 5 !important;
     min-height: 0 !important;
     padding: 3px 0 !important;
@@ -220,13 +220,13 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
     height: 1px !important;
     align-self: center !important;
   }
-  .left-panel > .nav:nth-of-type(7) {
+  .left-panel > .nav[data-mode="garage"] {
     grid-row: 7 !important;
   }
-  .left-panel > .nav:nth-of-type(8) {
+  .left-panel > .nav[data-mode="workshop"] {
     grid-row: 8 !important;
   }
-  .left-panel > .nav:nth-of-type(9) {
+  .left-panel > .nav[data-mode="engine"] {
     grid-row: 9 !important;
   }
   .left-panel > .nav {
