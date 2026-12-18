@@ -172,3 +172,75 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
     width: clamp(190px, 24vw, 330px) !important;
   }
 }
+
+
+/* FINAL SIDEBAR LAYOUT: reserve explicit rows for all three navigation buttons */
+@media (max-height: 800px) {
+  .left-panel {
+    top: 76px !important;
+    bottom: 44px !important;
+    height: auto !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: 18px 76px 30px 34px 34px 8px 38px 38px 38px !important;
+    align-content: start !important;
+    align-items: stretch !important;
+    row-gap: 0 !important;
+    overflow: visible !important;
+  }
+  .left-panel > .eyebrow {
+    grid-row: 1 !important;
+    align-self: center !important;
+  }
+  .left-panel > h1 {
+    grid-row: 2 !important;
+    align-self: center !important;
+    margin: 0 !important;
+    font-size: 40px !important;
+    line-height: .82 !important;
+  }
+  .left-panel > p {
+    grid-row: 3 !important;
+    align-self: center !important;
+    margin: 0 !important;
+  }
+  .left-panel > .stat:nth-of-type(4) {
+    grid-row: 4 !important;
+    min-height: 0 !important;
+    padding: 3px 0 !important;
+  }
+  .left-panel > .stat:nth-of-type(5) {
+    grid-row: 5 !important;
+    min-height: 0 !important;
+    padding: 3px 0 !important;
+  }
+  .left-panel > .divider {
+    grid-row: 6 !important;
+    margin: 0 !important;
+    height: 1px !important;
+    align-self: center !important;
+  }
+  .left-panel > .nav:nth-of-type(7) {
+    grid-row: 7 !important;
+  }
+  .left-panel > .nav:nth-of-type(8) {
+    grid-row: 8 !important;
+  }
+  .left-panel > .nav:nth-of-type(9) {
+    grid-row: 9 !important;
+  }
+  .left-panel > .nav {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    height: 38px !important;
+    margin: 0 !important;
+    padding: 5px 10px !important;
+    line-height: 27px !important;
+    box-sizing: border-box !important;
+  }
+  .left-panel > .hint {
+    display: none !important;
+  }
+}
