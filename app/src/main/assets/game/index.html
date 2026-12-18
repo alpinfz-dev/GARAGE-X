@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#080d12">
+  <title>GARAGE X</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="scene"></div>
+  <div class="vignette"></div>
+  <header class="topbar">
+    <div class="brand"><span class="mark">GX</span><div><b>GARAGE X</b><small>MECHANIC SIMULATOR</small></div></div>
+    <div class="status"><span class="live"></span> WORKSHOP ONLINE <span class="version">EARLY ACCESS · 0.1</span></div>
+  </header>
+  <aside class="left-panel">
+    <div class="eyebrow">YOUR WORKSHOP</div>
+    <h1>MAIN<br><em>GARAGE</em></h1>
+    <p>Welcome back, Mechanic.</p>
+    <div class="stat"><span>WORKSHOP LEVEL</span><b>01</b></div>
+    <div class="stat"><span>AVAILABLE CREDITS</span><b>2,500 <small>GX</small></b></div>
+    <div class="divider"></div>
+    <button class="nav active" data-mode="garage"><i>01</i> GARAGE <span>›</span></button>
+    <button class="nav" data-mode="workshop"><i>02</i> WORKSHOP <span>›</span></button>
+    <button class="nav" data-mode="engine"><i>03</i> ENGINE VIEW <span>›</span></button>
+    <div class="hint">DRAG TO ROTATE<br>PINCH TO ZOOM</div>
+  </aside>
+  <section class="right-panel">
+    <div class="eyebrow">CURRENT PROJECT</div>
+    <h2 id="project-title">ENGINE BLOCK</h2>
+    <p id="project-subtitle">Single cylinder · 4 stroke</p>
+    <div class="meter"><div><span>CONDITION</span><b>100%</b></div><div class="track"><span></span></div></div>
+    <div class="meter"><div><span>ASSEMBLY</span><b id="assembly-value">0%</b></div><div class="track"><span id="assembly-bar"></span></div></div>
+    <button id="inspect" class="primary">INSPECT ENGINE <span>↗</span></button>
+  </section>
+  <footer><span>GARAGE X <b>3D SIMULATION</b></span><span id="scene-label">SCENE 01 / MAIN GARAGE</span><span>TOUCH CONTROL ENABLED</span></footer>
+  <div id="toast" class="toast">3D WORKSHOP READY</div>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js"></script>
+  <script src="js/garage.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
