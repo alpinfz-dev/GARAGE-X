@@ -46,6 +46,7 @@
       <div><b>GARAGE X</b><small>MECHANIC SIMULATOR</small></div>
     </div>
     <div class="status"><span class="live"></span> WORKSHOP ONLINE <span class="version">EARLY ACCESS · 0.1</span></div>
+    <button id="open-bike-selector" class="select-bike-button">SELECT MOTOR</button>
   </header>
 
   <aside class="left-panel">
@@ -62,9 +63,13 @@
   </aside>
 
   <section class="right-panel">
-    <div class="eyebrow">CURRENT PROJECT</div>
-    <h2 id="project-title">ENGINE BLOCK</h2>
-    <p id="project-subtitle">Single cylinder · 4 stroke</p>
+    <div class="eyebrow">CURRENT MOTOR</div>
+    <h2 id="project-title">HONDA VARIO 150 eSP</h2>
+    <p id="project-subtitle">4-stroke · SOHC · Automatic CVT</p>
+    <div id="motor-spec-summary" class="motor-spec-summary">
+      <span>DISPLACEMENT <b>149.3 cc</b></span>
+      <span>COOLING <b>Liquid cooled</b></span>
+    </div>
     <div class="meter">
       <div><span>CONDITION</span><b>100%</b></div>
       <div class="track"><span></span></div>
@@ -82,6 +87,36 @@
     <span>TOUCH CONTROL ENABLED</span>
   </footer>
   <div id="toast" class="toast">3D WORKSHOP READY</div>
+
+  <section id="bike-selector" class="bike-modal" aria-hidden="true">
+    <div class="bike-modal-panel">
+      <div class="bike-modal-header">
+        <div>
+          <div class="eyebrow">GARAGE X DATABASE</div>
+          <h2>SELECT YOUR MOTOR</h2>
+          <p>Choose a motorcycle to view its engine specification.</p>
+        </div>
+        <button id="close-bike-selector" class="modal-close" aria-label="Close">×</button>
+      </div>
+      <div class="bike-category-row">
+        <button class="bike-filter active" data-filter="all">ALL MOTOR</button>
+        <button class="bike-filter" data-filter="2-stroke">2-TAK</button>
+        <button class="bike-filter" data-filter="scooter">MATIC</button>
+        <button class="bike-filter" data-filter="sport">SPORT 4-TAK</button>
+      </div>
+      <div class="bike-selector-content">
+        <div id="bike-list" class="bike-list"></div>
+        <div id="bike-detail" class="bike-detail">
+          <div class="eyebrow">ENGINE SPECIFICATION</div>
+          <h3 id="bike-detail-name">HONDA VARIO 150 eSP</h3>
+          <div id="bike-detail-type" class="bike-detail-type">4-TAK · MATIC CVT</div>
+          <div id="bike-detail-specs" class="bike-detail-specs"></div>
+          <button id="confirm-bike" class="primary">USE THIS MOTOR <span>↗</span></button>
+        </div>
+      </div>
+      <div class="bike-modal-note">Motor specifications are based on representative factory variants. Specifications may differ by model year and market.</div>
+    </div>
+  </section>
 
   <script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js"></script>
   <script src="js/garage.js"></script>
