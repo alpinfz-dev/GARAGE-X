@@ -12,9 +12,26 @@ mount.appendChild(renderer.domElement);
 scene.add(new THREE.HemisphereLight(0xc9d8df,0x26302b,2.0));
 const key=new THREE.DirectionalLight(0xffffff,3.2);key.position.set(-4,8,5);key.castShadow=true;scene.add(key);
 createGarage(THREE,scene);
-const engine=createEngine(THREE,scene);
-engine.group.position.set(.35,.05,-1.6);
-engine.group.rotation.y=-.35;
+let engine=createEngine(THREE,scene, 'vario150');
+function positionEngine(){
+  engine.group.position.set(.35,.05,-1.6);
+  engine.group.rotation.y=-.35;
+}
+positionEngine();
+
+function rebuildEngine(bikeId){
+  const old=engine.group;
+  scene.remove(old);
+  old.traverse(object=>{
+    if(object.isMesh){
+      object.geometry.dispose();
+      if(Array.isArray(object.material)) object.material.forEach(m=>m.dispose());
+      else object.material.dispose();
+    }
+  });
+  engine=createEngine(THREE,scene,bikeId);
+  positionEngine();
+}
 
 let dragging=false,lastX=0,lastY=0,rotY=-.35,rotX=0.15,distance=9;
 function updateCamera(){
@@ -104,6 +121,7 @@ document.querySelectorAll('.bike-filter').forEach(button=>{
 });
 document.querySelector('#confirm-bike').addEventListener('click',()=>{
   selectedBike=pendingBike;
+  rebuildEngine(selectedBike.id);
   document.querySelector('#project-title').textContent=selectedBike.name;
   document.querySelector('#project-subtitle').textContent=selectedBike.tag+' · '+selectedBike.engine;
   document.querySelector('#motor-spec-summary').innerHTML=
