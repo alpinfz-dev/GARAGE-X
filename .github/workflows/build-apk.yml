@@ -2,7 +2,7 @@ name: Build GARAGE X APK
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, garage-x-backup]
 permissions:
   contents: read
 jobs:
